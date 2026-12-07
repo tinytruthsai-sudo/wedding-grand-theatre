@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding Grand Theatre · Ayaan &amp; Zoya · March 2027</title>
+<meta name="claude:search" content="An interactive wedding invitation built as a miniature theatre. Guests tap an antique ticket, watch velvet curtains open and explore seven wedding functions on a revolving stage, each with its own invitation card, plus a live countdown, story, gallery and reply ticket. Similar to a toy theatre or paper theatre.">
+<meta name="description" content="You are invited to The Grand Wedding Production: seven acts of one celebration. Ayaan Malik &amp; Zoya Ahmed, Lahore, March 2027.">
+<meta name="theme-color" content="#0b1433">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Grand Wedding Production · Ayaan &amp; Zoya">
+<meta property="og:description" content="One Celebration. A Lifetime of Memories. Seven acts in Lahore, March 2027.">
+<meta property="og:image" content="https://tinytruthsai-sudo.github.io/wedding-grand-theatre/assets/og-ticket.jpg">
+<meta property="og:url" content="https://tinytruthsai-sudo.github.io/wedding-grand-theatre/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Dancing+Script:wght@400;600&family=Rozha+One&family=Playfair+Display:ital,wght@1,500;1,700&family=Yeseva+One&family=Poiret+One&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/theatre.css">
+<link rel="stylesheet" href="css/acts.css">
+<link rel="stylesheet" href="css/programme.css">
+</head>
+<body class="phase-intro">
+<!-- Shared SVG paint server definitions (gradients, filters) used by every scene -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6dc9a"/><stop offset=".35" stop-color="#c99a4b"/><stop offset=".55" stop-color="#8a6326"/><stop offset=".8" stop-color="#d8b26a"/><stop offset="1" stop-color="#6e4b1b"/>
+    </linearGradient>
+    <linearGradient id="g-brass-h" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6e4b1b"/><stop offset=".3" stop-color="#e9c983"/><stop offset=".5" stop-color="#b08d57"/><stop offset=".75" stop-color="#f6dc9a"/><stop offset="1" stop-color="#6e4b1b"/>
+    </linearGradient>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1c1"/><stop offset=".3" stop-color="#e2b45a"/><stop offset=".55" stop-color="#a9741f"/><stop offset=".8" stop-color="#f1cf7c"/><stop offset="1" stop-color="#8b5e17"/>
+    </linearGradient>
+    <linearGradient id="g-copper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e79a6a"/><stop offset=".5" stop-color="#a8572f"/><stop offset="1" stop-color="#5b2a12"/>
+    </linearGradient>
+    <linearGradient id="g-velvet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a1428"/><stop offset=".6" stop-color="#5e0f1f"/><stop offset="1" stop-color="#2e0610"/>
+    </linearGradient>
+    <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a5a2e"/><stop offset=".5" stop-color="#6b3818"/><stop offset="1" stop-color="#3d1d0a"/>
+    </linearGradient>
+    <radialGradient id="g-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4cf" stop-opacity="1"/><stop offset=".35" stop-color="#ffc35a" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-glow-cool" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset=".4" stop-color="#e9f0ff" stop-opacity=".6"/><stop offset="1" stop-color="#b9c9ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-flame" cx=".5" cy=".7" r=".6">
+      <stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffd46b"/><stop offset="1" stop-color="#ff7b1c"/>
+    </radialGradient>
+    <filter id="f-paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .22  0 0 0 .16 0" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="in" result="g2"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge>
+    </filter>
+    <filter id="f-emboss" x="-5%" y="-20%" width="110%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="3" specularConstant=".9" specularExponent="18" lighting-color="#fff6d8" result="s">
+        <feDistantLight azimuth="225" elevation="40"/>
+      </feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+      <feOffset in="SourceAlpha" dx="0" dy="1.2" result="o"/>
+      <feFlood flood-color="#3b2408" flood-opacity=".55"/><feComposite in2="o" operator="in" result="sh"/>
+      <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/><feMergeNode in="s2"/></feMerge>
+    </filter>
+    <filter id="f-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="f-blur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+    <pattern id="p-jaali" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M12 0 L24 12 L12 24 L0 12 Z" fill="none" stroke="#d9b36c" stroke-width="1.6" opacity=".55"/>
+      <circle cx="12" cy="12" r="2.4" fill="#d9b36c" opacity=".55"/>
+    </pattern>
+    <pattern id="p-damask" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M30 6 C38 18 46 22 54 30 C46 38 38 42 30 54 C22 42 14 38 6 30 C14 22 22 18 30 6Z" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="2"/>
+      <circle cx="30" cy="30" r="4" fill="#ffffff" fill-opacity=".06"/>
+    </pattern>
+  </defs>
+</svg>
+
+<!-- ============ HUD (persistent controls) ============ -->
+<div class="hud" id="hud">
+  <button class="hud-btn hud-programme" id="btn-programme" type="button" aria-haspopup="dialog" aria-controls="ov-programme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span data-i18n="programme">Programme</span>
+  </button>
+  <div class="hud-right">
+    <button class="hud-btn hud-lang" id="btn-lang" type="button" aria-label="اردو میں دیکھیں / Switch to Urdu"><span lang="ur">اردو</span></button>
+    <button class="hud-btn hud-music" id="btn-music" type="button" aria-pressed="false" aria-label="Play music">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="music-state" data-i18n="music_off">Music</span>
+    </button>
+  </div>
+</div>
+<button class="skip-intro" id="btn-skip" type="button"><span data-i18n="skip">Skip intro</span> <span aria-hidden="true">›</span></button>
+
+<!-- ============ OPENING: the ticket ============ -->
+<section class="intro" id="intro" aria-label="Opening: your theatre ticket">
+  <div class="intro-house">
+    <div class="worklight" aria-hidden="true"></div>
+    <div class="ticket-rig" id="ticket-rig">
+      <button class="ticket" id="ticket" type="button" aria-describedby="ticket-help">
+        <span class="sr-only">Theatre ticket: The Grand Wedding Production. Admit one. Tap to enter.</span>
+        <span class="ticket-face ticket-front" id="ticket-front" aria-hidden="true"></span>
+        <span class="ticket-face ticket-back" id="ticket-back" aria-hidden="true"></span>
+      </button>
+      <div class="punch" id="punch" aria-hidden="true"></div>
+    </div>
+    <p class="ticket-help" id="ticket-help"><span data-i18n="tap_hint">Tap the ticket to enter the theatre</span></p>
+    <label class="music-opt"><input type="checkbox" id="opt-music" checked> <span data-i18n="enter_music">Enter with music</span></label>
+  </div>
+  <div class="facade" id="facade" aria-hidden="true"></div>
+</section>
+
+<!-- ============ THE THEATRE ============ -->
+<main class="theatre" id="theatre" aria-label="The Grand Theatre stage">
+  <div class="house" aria-hidden="true">
+    <div class="box box-l"><i></i><i></i></div>
+    <div class="box box-r"><i></i><i></i></div>
+  </div>
+
+  <div class="proscenium" id="proscenium">
+    <div class="pillar pillar-l" aria-hidden="true"></div>
+    <div class="pillar pillar-r" aria-hidden="true"></div>
+    <div class="crown" id="crown" aria-hidden="true"></div>
+
+    <div class="stage" id="stage">
+      <div class="stage-floor" id="stage-floor" aria-hidden="true"></div>
+      <div class="sets" id="sets"></div>
+      <div class="stage-light" id="stage-light" aria-hidden="true"></div>
+      <div class="beams" aria-hidden="true"><i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i></div>
+      <div class="trap" id="trap" aria-hidden="true"></div>
+      <div class="traveller t-l" aria-hidden="true"></div>
+      <div class="traveller t-r" aria-hidden="true"></div>
+      <div class="stage-dim" id="stage-dim" aria-hidden="true"></div>
+      <div class="title-board" id="title-board" aria-live="polite"></div>
+      <div class="valance" aria-hidden="true"></div>
+      <div class="main-curtain mc-l" id="mc-l" aria-hidden="true"></div>
+      <div class="main-curtain mc-r" id="mc-r" aria-hidden="true"></div>
+      <div class="spot" id="spot" aria-hidden="true"></div>
+      <div class="footlights" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="apron" id="apron">
+    <div class="plaque" id="plaque" aria-live="polite"></div>
+    <nav class="emblems" id="emblems" aria-label="Choose a performance">
+      <button class="nav-arrow prev" id="btn-prev" type="button" aria-label="Previous act">‹</button>
+      <div class="emblem-row" id="emblem-row" role="tablist"></div>
+      <button class="nav-arrow next" id="btn-next" type="button" aria-label="Next act">›</button>
+    </nav>
+  </div>
+</main>
+
+<!-- ============ INVITATION CARD (rises from the trap door) ============ -->
+<div class="card-layer" id="card-layer" role="dialog" aria-modal="true" aria-labelledby="card-title" hidden>
+  <div class="card-scrim" data-close></div>
+  <div class="card-holder" id="card-holder"></div>
+</div>
+
+<!-- ============ PROGRAMME / OVERLAYS ============ -->
+<div class="overlay ov-programme" id="ov-programme" role="dialog" aria-modal="true" aria-label="Programme" hidden></div>
+<section class="overlay ov-families" id="ov-families" role="dialog" aria-modal="true" aria-label="The families" hidden></section>
+<section class="overlay ov-story" id="ov-story" role="dialog" aria-modal="true" aria-label="A love story" hidden></section>
+<section class="overlay ov-archive" id="ov-archive" role="dialog" aria-modal="true" aria-label="The backstage archive" hidden></section>
+<section class="overlay ov-rsvp" id="ov-rsvp" role="dialog" aria-modal="true" aria-label="Reply ticket" hidden></section>
+<section class="overlay ov-finale" id="ov-finale" role="dialog" aria-modal="true" aria-label="Curtain call" hidden></section>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<audio id="music" preload="none" loop>
+  <source src="audio/nasheed.mp3" type="audio/mpeg">
+</audio>
+
+<script src="js/vendor/qrcode.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/art.js" defer></script>
+<script src="js/scenes.js" defer></script>
+<script src="js/cards.js" defer></script>
+<script src="js/programme.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
